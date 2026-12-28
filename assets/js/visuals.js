@@ -301,3 +301,12 @@ const Projects = (() => {
   });
 })();
 
+
+/* Fictional inventory only. */
+document.getElementById('skuPrefix')?.addEventListener('change', event => {
+  const prefix = event.currentTarget.value;
+  document.querySelectorAll('#skuResult span').forEach((row, i) => {
+    const suffix = ['01', '06'][i];
+    row.textContent = 'DEMO-' + suffix + ' → ' + prefix + '-' + suffix;
+  });
+});
